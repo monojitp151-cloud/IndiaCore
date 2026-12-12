@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IndiaCore — Live Weather, News, Sports, Markets &amp; Deals of India</title>
+  <meta name="description" content="Live weather, top news, sports, market rates, trends, and best deals of India in one app." />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="IndiaCore" />
+  <meta property="og:description" content="Live weather, top news, sports, market rates, trends, and best deals of India in one app." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky App Header -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="IndiaCore Home">
+        <img src="./assets/logo.png" alt="IndiaCore Logo" class="brand-logo" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-name">IndiaCore</span>
+          <span class="brand-badge">SINCE 2026</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Sections">
+        <a href="#weather-section" class="nav-link">Weather</a>
+        <a href="#market-section" class="nav-link">Market</a>
+        <a href="#news-section" class="nav-link">News &amp; Sports</a>
+        <a href="#hub-section" class="nav-link">Trends &amp; Deals</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn search-trigger" id="open-search-btn" aria-label="Search IndiaCore">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-install" id="install-app-btn" hidden>
+          Install App
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero + Live IST Telemetry -->
+    <section class="hero-grid" aria-label="Overview and Live Clock">
+      <div class="hero-card">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>INDIA LIVE COMMAND HUB</span>
+        </div>
+        <div class="hero-brand-row">
+          <img src="./assets/logo.png" alt="IndiaCore Logo" class="hero-logo" width="76" height="76" />
+          <div>
+            <h1 class="hero-title">IndiaCore</h1>
+            <p class="hero-subtitle">Live weather, top news, sports, market rates, trends, and best deals of India in one app.</p>
+          </div>
+        </div>
+        <div class="tricolor-divider" aria-hidden="true">
+          <span class="saffron"></span>
+          <span class="white"></span>
+          <span class="green"></span>
+        </div>
+      </div>
+
+      <aside class="clock-card" aria-label="Live Indian Standard Time Clock">
+        <div class="clock-header">
+          <span class="clock-tz">IST · ASIA/KOLKATA</span>
+          <button type="button" class="pill-toggle" id="clock-format-btn" aria-label="Toggle 12 or 24 hour format">24H</button>
+        </div>
+        <div class="clock-time" id="ist-time">--:--:--</div>
+        <div class="clock-date" id="ist-date">Loading date...</div>
+        <div class="clock-meta">
+          <span class="market-status-pill" id="nse-status">Checking market...</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Quick Portals Strip (Upgraded versions of the 5 core IndiaCore actions) -->
+    <section class="portals-section" aria-label="Quick India Portals">
+      <div class="section-head-compact">
+        <h2 class="section-label">QUICK PORTALS</h2>
+        <span class="section-hint">One-tap access across India</span>
+      </div>
+      <div class="portals-grid">
+        <a class="portal-card portal-news" href="https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer">
+          <div class="portal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          </div>
+          <div class="portal-info">
+            <span class="portal-title">TOP NEWS</span>
+            <span class="portal-sub">India Headlines</span>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="portal-card portal-sports" href="https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp1ZEdvU0FtVnVHZ0pKVGlnQVAB?hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer">
+          <div class="portal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <div class="portal-info">
+            <span class="portal-title">LIVE SPORTS</span>
+            <span class="portal-sub">Cricket &amp; Sports</span>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="portal-card portal-market" href="https://news.google.com/search?q=gold+silver+bitcoin+price+india+today&hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer">
+          <div class="portal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <div class="portal-info">
+            <span class="portal-title">MARKET</span>
+            <span class="portal-sub">Gold &amp; Crypto</span>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="portal-card portal-trends" href="https://trends.google.com/trending?geo=IN" target="_blank" rel="noopener noreferrer">
+          <div class="portal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <div class="portal-info">
+            <span class="portal-title">TRENDS</span>
+            <span class="portal-sub">Trending Now</span>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="portal-card portal-deals" href="https://www.amazon.in/deals" target="_blank" rel="noopener noreferrer">
+          <div class="portal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div class="portal-info">
+            <span class="portal-title">BEST DEALS</span>
+            <span class="portal-sub">Amazon.in Deals</span>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Weather Section -->
+    <section class="card weather-section" id="weather-section" aria-label="Live India Weather">
+      <div class="card-header">
+        <div>
+          <span class="section-tag">LIVE WEATHER · OPEN-METEO</span>
+          <h2 class="card-title">India Weather Center</h2>
+        </div>
+        <div class="card-controls">
+          <button type="button" class="pill-toggle" id="temp-unit-btn" aria-label="Toggle Celsius or Fahrenheit">°C</button>
+          <button type="button" class="btn-secondary-sm" id="weather-refresh-btn" title="Refresh weather">Refresh</button>
+        </div>
+      </div>
+
+      <form class="weather-search-bar" id="weather-search-form" autocomplete="off">
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <input
+            type="search"
+            id="city-search-input"
+            class="text-input"
+            placeholder="Search any city or town in India (e.g. Kolkata, Mumbai, Jaipur)..."
+            maxlength="80"
+            aria-label="Search for an Indian city or town"
+          />
+        </div>
+        <button type="submit" class="btn-primary" id="city-search-submit">Search</button>
+      </form>
+
+      <!-- Location Match Selector (appears when multiple results return) -->
+      <div class="location-results" id="location-results" hidden></div>
+      <div class="weather-status-msg" id="weather-status-msg" role="status" aria-live="polite"></div>
+
+      <!-- Quick City Chips -->
+      <div class="chip-row" aria-label="Popular Indian Cities">
+        <button type="button" class="chip" data-city="Kolkata" data-lat="22.5726" data-lon="88.3639" data-label="Kolkata, West Bengal, India">Kolkata</button>
+        <button type="button" class="chip" data-city="Mumbai" data-lat="19.0760" data-lon="72.8777" data-label="Mumbai, Maharashtra, India">Mumbai</button>
+        <button type="button" class="chip" data-city="New Delhi" data-lat="28.6139" data-lon="77.2090" data-label="New Delhi, Delhi, India">New Delhi</button>
+        <button type="button" class="chip" data-city="Bengaluru" data-lat="12.9716" data-lon="77.5946" data-label="Bengaluru, Karnataka, India">Bengaluru</button>
+        <button type="button" class="chip" data-city="Chennai" data-lat="13.0827" data-lon="80.2707" data-label="Chennai, Tamil Nadu, India">Chennai</button>
+        <button type="button" class="chip" data-city="Hyderabad" data-lat="17.3850" data-lon="78.4867" data-label="Hyderabad, Telangana, India">Hyderabad</button>
+        <button type="button" class="chip" data-city="Guwahati" data-lat="26.1445" data-lon="91.7362" data-label="Guwahati, Assam, India">Guwahati</button>
+      </div>
+
+      <!-- Weather Report Display -->
+      <div class="weather-display" id="weather-display">
+        <div class="weather-current">
+          <div class="weather-main-left">
+            <div class="weather-location-badge" id="weather-location-name">Mumbai, Maharashtra, India</div>
+            <div class="weather-temp-row">
+              <div class="weather-icon-box" id="weather-svg-icon" aria-hidden="true"></div>
+              <div>
+                <div class="weather-temp" id="weather-temp-value">--°</div>
+                <div class="weather-condition" id="weather-condition-text">Loading weather...</div>
+              </div>
+            </div>
+            <div class="weather-updated" id="weather-updated-at">Fetching live Open-Meteo data...</div>
+          </div>
+
+          <div class="weather-metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Feels Like</span>
+              <span class="metric-val" id="metric-feels">--</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Humidity</span>
+              <span class="metric-val" id="metric-humidity">--</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Wind</span>
+              <span class="metric-val" id="metric-wind">--</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Pressure</span>
+              <span class="metric-val" id="metric-pressure">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="forecast-strip" id="forecast-strip" aria-label="5-Day Weather Forecast"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Bento: Market Pulse + News & Sports Wire -->
+    <div class="bento-two-col">
+      <!-- Live Market & Forex Pulse -->
+      <section class="card market-section" id="market-section" aria-label="India Market and Currency Rates">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">LIVE RATES · INR (₹)</span>
+            <h2 class="card-title">Market &amp; Currency Pulse</h2>
+          </div>
+          <button type="button" class="btn-secondary-sm" id="market-refresh-btn">Refresh</button>
+        </div>
+
+        <div class="rate-group">
+          <div class="rate-group-label">CRYPTO IN INR</div>
+          <div class="rate-cards" id="crypto-rates">
+            <div class="rate-card skeleton-card">
+              <span class="rate-name">Bitcoin (BTC)</span>
+              <span class="rate-val" id="btc-inr">Loading...</span>
+              <span class="rate-change" id="btc-change">--</span>
+            </div>
+            <div class="rate-card skeleton-card">
+              <span class="rate-name">Ethereum (ETH)</span>
+              <span class="rate-val" id="eth-inr">Loading...</span>
+              <span class="rate-change" id="eth-change">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rate-group">
+          <div class="rate-group-label">FOREX TO INR</div>
+          <div class="forex-grid" id="forex-rates">
+            <div class="forex-tile">
+              <span class="forex-pair">1 USD</span>
+              <span class="forex-val" id="usd-inr">--</span>
+            </div>
+            <div class="forex-tile">
+              <span class="forex-pair">1 EUR</span>
+              <span class="forex-val" id="eur-inr">--</span>
+            </div>
+            <div class="forex-tile">
+              <span class="forex-pair">1 GBP</span>
+              <span class="forex-val" id="gbp-inr">--</span>
+            </div>
+            <div class="forex-tile">
+              <span class="forex-pair">1 AED</span>
+              <span class="forex-val" id="aed-inr">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="market-links">
+          <a href="https://news.google.com/search?q=gold+silver+price+india+today&hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer" class="mini-link-btn">Gold &amp; Silver Today ↗</a>
+          <a href="https://news.google.com/search?q=sensex+nifty+stock+market+india+today&hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer" class="mini-link-btn">Nifty &amp; Sensex ↗</a>
+          <a href="https://news.google.com/search?q=gold+silver+bitcoin+price+india+today&hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer" class="mini-link-btn">All Market News ↗</a>
+        </div>
+        <div class="card-footnote" id="market-updated-at">Fetching live market telemetry...</div>
+      </section>
+
+      <!-- Live India News & Sports Wire -->
+      <section class="card news-section" id="news-section" aria-label="India Top News and Live Sports">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">INDIA WIRE</span>
+            <h2 class="card-title">Top News &amp; Live Sports</h2>
+          </div>
+          <button type="button" class="btn-secondary-sm" id="news-refresh-btn">Refresh</button>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="News Categories">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-feed="top">Top Stories</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-feed="sports">Live Sports</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-feed="business">Business</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-feed="tech">Tech</button>
+        </div>
+
+        <div class="news-list" id="news-list">
+          <div class="news-placeholder">Loading live Indian headlines...</div>
+        </div>
+
+        <div class="news-footer-actions">
+          <a id="news-external-cta" href="https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener noreferrer" class="btn-outline-full">
+            Open Full Feed on Google News India ↗
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Trends Explorer & Best Deals Hub -->
+    <section class="bento-two-col" id="hub-section" aria-label="India Trends and Best Deals">
+      <!-- Trends Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">GOOGLE TRENDS · IN</span>
+            <h2 class="card-title">India Trends Explorer</h2>
+          </div>
+          <a href="https://trends.google.com/trending?geo=IN" target="_blank" rel="noopener noreferrer" class="btn-secondary-sm">Live Trends ↗</a>
+        </div>
+        <p class="card-desc">Check what India is searching right now or inspect interest over time for any topic.</p>
+        <form class="inline-action-form" id="trends-search-form">
+          <input type="text" id="trends-query-input" class="text-input" placeholder="Enter topic (e.g. IPL, Gold, AI)..." maxlength="60" aria-label="Search topic on Google Trends India" />
+          <button type="submit" class="btn-primary">Explore</button>
+        </form>
+        <div class="chip-row">
+          <a class="chip-link" href="https://trends.google.com/trending?geo=IN" target="_blank" rel="noopener noreferrer">🔥 Trending Now</a>
+          <a class="chip-link" href="https://trends.google.com/trends/explore?geo=IN&q=Cricket" target="_blank" rel="noopener noreferrer">Cricket</a>
+          <a class="chip-link" href="https://trends.google.com/trends/explore?geo=IN&q=Gold%20Rate" target="_blank" rel="noopener noreferrer">Gold Rate</a>
+          <a class="chip-link" href="https://trends.google.com/trends/explore?geo=IN&q=Stock%20Market" target="_blank" rel="noopener noreferrer">Stock Market</a>
+          <a class="chip-link" href="https://trends.google.com/trends/explore?geo=IN&q=Tech%20News" target="_blank" rel="noopener noreferrer">Tech</a>
+        </div>
+      </div>
+
+      <!-- Best Deals Hub -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag">AMAZON.IN DEALS</span>
+            <h2 class="card-title">Best Deals Finder</h2>
+          </div>
+          <a href="https://www.amazon.in/deals" target="_blank" rel="noopener noreferrer" class="btn-secondary-sm">All Deals ↗</a>
+        </div>
+        <p class="card-desc">Search lightning deals, price drops, and top-rated offers across Amazon India.</p>
+        <form class="inline-action-form" id="deals-search-form">
+          <input type="text" id="deals-query-input" class="text-input" placeholder="Search deals (e.g. headphones, smartphone)..." maxlength="60" aria-label="Search Amazon India deals" />
+          <button type="submit" class="btn-primary">Find Deals</button>
+        </form>
+        <div class="chip-row">
+          <a class="chip-link" href="https://www.amazon.in/deals" target="_blank" rel="noopener noreferrer">⚡ Today's Deals</a>
+          <a class="chip-link" href="https://www.amazon.in/s?k=electronics+deals&i=electronics" target="_blank" rel="noopener noreferrer">Electronics</a>
+          <a class="chip-link" href="https://www.amazon.in/s?k=5g+smartphones+offers" target="_blank" rel="noopener noreferrer">Mobiles</a>
+          <a class="chip-link" href="https://www.amazon.in/s?k=home+kitchen+deals" target="_blank" rel="noopener noreferrer">Home &amp; Kitchen</a>
+          <a class="chip-link" href="https://www.amazon.in/gp/bestsellers/" target="_blank" rel="noopener noreferrer">Bestsellers</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Branded Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo.png" alt="" width="24" height="24" />
+        <span><strong>IndiaCore</strong> · Live Weather, News, Sports, Markets &amp; Deals of India</span>
+      </div>
+      <div class="footer-meta">
+        <span>Weather via Open-Meteo · Rates via CoinGecko &amp; ExchangeRate-API</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="#top" class="mobile-nav-item active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#weather-section" class="mobile-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+      <span>Weather</span>
+    </a>
+    <a href="#market-section" class="mobile-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Market</span>
+    </a>
+    <a href="#news-section" class="mobile-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+      <span>News</span>
+    </a>
+    <a href="#hub-section" class="mobile-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+      <span>Deals</span>
+    </a>
+  </nav>
+
+  <!-- Global Command Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="search-modal-title" class="modal-title">Search IndiaCore</h2>
+        <button type="button" class="icon-btn" id="close-search-btn" aria-label="Close search">✕</button>
+      </div>
+      <div class="modal-search-box">
+        <input type="search" id="global-search-input" class="text-input" placeholder="Type a city (e.g. Delhi), portal, news topic, or deal..." autocomplete="off" />
+      </div>
+      <div class="modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
